@@ -1,0 +1,9 @@
+{
+  "name": "qwen-agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "curl -fsSL https://ollama.com/install.sh | sh && (nohup ollama serve >/tmp/ollama.log 2>&1 &) && for i in $(seq 1 60); do curl -sf http://localhost:11434/api/tags >/dev/null && break; sleep 1; done && ollama pull qwen2.5:1.5b",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Agent Web UI", "onAutoForward": "openBrowser" }
+  }
+}
